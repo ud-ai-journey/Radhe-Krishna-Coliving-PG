@@ -230,8 +230,7 @@ export function VisitPage() {
                     value={form.stayType}
                     onChange={(e) => updateField("stayType", e.target.value)}
                   >
-                    <option value="Monthly Stay">Monthly Stay ({formatINR(selectedRoom.monthlyRent)}/mo)</option>
-                    <option value="Daily Stay">Daily Stay (Ask desk for rate)</option>
+                    <option value="Monthly Stay">Monthly PG stay ({formatINR(selectedRoom.monthlyRent)}/mo)</option>
                   </select>
                 </div>
 
