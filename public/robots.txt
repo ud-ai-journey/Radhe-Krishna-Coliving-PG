@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://radhe-krishna-coliving-pg.vercel.app/sitemap.xml

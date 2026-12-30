@@ -24,6 +24,7 @@ import { VisitPage } from "./components/VisitPage";
 import { GalleryPage } from "./components/GalleryPage";
 import { BookingProvider } from "./components/BookingModal";
 import { CONTACT, ROOMS } from "./data/residence";
+import { Seo } from "./components/Seo";
 
 // Register global Google Maps quota/auth listeners before React renders
 window.gm_authFailure = () => {
@@ -40,16 +41,6 @@ console.error = (...args) => {
 
 const MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 
-const ROUTE_TITLES = {
-  "/": `${CONTACT.brandFull} — Gachibowli, Hyderabad`,
-  "/rooms": `Rooms & Tariff — ${CONTACT.brandFull}`,
-  "/amenities": `Amenities & Policies — ${CONTACT.brandFull}`,
-  "/dining": `Kitchen & Weekly Menu — ${CONTACT.brandFull}`,
-  "/location": `Location & Commute — ${CONTACT.brandFull}`,
-  "/gallery": `Photo Gallery — ${CONTACT.brandFull}`,
-  "/visit": `Schedule a Visit — ${CONTACT.brandFull}`,
-};
-
 function App() {
   const { pathname, hash } = useLocation();
   const [quotaExceeded, setQuotaExceeded] = useState(false);
@@ -60,13 +51,10 @@ function App() {
     return () => window.removeEventListener("gmp-quota-exceeded", onQuota);
   }, []);
 
-  useEffect(() => {
-    const clean = pathname.replace(/\/+$/, "") || "/";
-    const matchedRoom = ROOMS.find((r) => `/rooms/${r.slug}` === clean);
-    document.title = matchedRoom
-      ? `${matchedRoom.name} — ${CONTACT.brandFull}`
-      : ROUTE_TITLES[clean] || CONTACT.brandFull;
+  const clean = pathname.replace(/\/+$/, "") || "/";
+  const matchedRoom = ROOMS.find((r) => `/rooms/${r.slug}` === clean);
 
+  useEffect(() => {
     if (hash) {
       const target = document.getElementById(hash.slice(1));
       if (target) {
@@ -79,6 +67,7 @@ function App() {
 
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+      <Seo pathname={clean} room={matchedRoom} />
       {quotaExceeded && (
         <div className="gmp-quota-banner" role="alert">
           <span>

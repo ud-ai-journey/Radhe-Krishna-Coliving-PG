@@ -1,0 +1,35 @@
+# Radhe Krishna Co-living PG
+
+> Direct-owner private and shared PG residences in Gachibowli, Hyderabad.
+
+## Business
+- Name: Radhe Krishna Co-living PG
+- Also known on the frontage as: Radhe Krishna Stay
+- Address: Plot No. 14/1, Beside Ratnadeep, Phase-1, TNGO’s Colony, Gachibowli, Hyderabad, Telangana 500032
+- Phone: +91 81218 39933
+- Alternate phone: +91 95504 62228
+- WhatsApp: +91 81218 39933
+- Visiting hours: Daily, 9:00 AM–8:00 PM IST
+- Stay terms: Daily and monthly stays; zero brokerage
+
+## Room options
+- Single sharing: from ₹16,000/month
+- Twin sharing: ₹11,500 per person/month
+- Couple double sharing: ₹23,000 per room/month, subject to availability
+- Triple sharing: from ₹9,000 per person/month
+
+## Included
+- AC and wall-mounted TV in every room
+- Daily deep room cleaning
+- RO drinking-water filter on every floor
+- Home-style Andhra and North Indian meals
+- Morning office lunch boxes
+- DG power backup, lift access, CCTV, rooftop laundry and covered terrace
+
+## Important pages
+- Rooms and tariff: https://radhe-krishna-coliving-pg.vercel.app/rooms
+- Amenities and policies: https://radhe-krishna-coliving-pg.vercel.app/amenities
+- Weekly menu: https://radhe-krishna-coliving-pg.vercel.app/dining
+- Location and commute: https://radhe-krishna-coliving-pg.vercel.app/location
+- Photo gallery: https://radhe-krishna-coliving-pg.vercel.app/gallery
+- Schedule a visit: https://radhe-krishna-coliving-pg.vercel.app/visit
