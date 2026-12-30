@@ -10,7 +10,7 @@ const pageMeta = {
     title: "Radhe Krishna Coliving PG in Gachibowli | Rooms, Meals & Zero Brokerage",
     description:
       "Private, twin, couple double and triple-sharing PG rooms in Gachibowli, Hyderabad with AC, TV, daily cleaning, RO water, home-style meals and zero brokerage.",
-    image: "/assets/property/og-image.png",
+    image: "/assets/property/og-image.png?v=2",
   },
   "/rooms": {
     title: "PG Room Tariffs in Gachibowli | Single, Twin, Couple & Triple Sharing",
