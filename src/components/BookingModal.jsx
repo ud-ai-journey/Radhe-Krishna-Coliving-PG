@@ -496,8 +496,7 @@ function BookingModalDialog({ seed, onClose }) {
                     value={form.stayType}
                     onChange={(e) => updateField("stayType", e.target.value)}
                   >
-                    <option value="Monthly Stay">Monthly Stay</option>
-                    <option value="Daily Stay">Daily Stay</option>
+                    <option value="Monthly Stay">Monthly PG stay</option>
                   </select>
                 </div>
 
