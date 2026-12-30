@@ -1,133 +1,180 @@
-import muralFeature from "../assets/images/rk_mural_feature_enhanced_1798469629867.jpg";
-import roomPrivate from "../assets/images/rk_private_room_enhanced_1798469620756.jpg";
-import roomTwin from "../assets/images/rk_twin_room_enhanced_1798469625412.jpg";
-import roomTriple from "../assets/images/rk_triple_room_enhanced_1798469625488.jpg";
-import diningKitchen from "../assets/images/rk_dining_hall_enhanced_1798469627080.jpg";
-import rooftopTerrace from "../assets/images/rk_terrace_corridor_enhanced_1798469627254.jpg";
-
-import studyDeskCorner from "../assets/images/rk_study_desk_enhanced_1798506503159.jpg";
-import attachedBathGeyser from "../assets/images/rk_bath_geyser_enhanced_1798506503872.jpg";
-import corridorLiftSafety from "../assets/images/rk_corridor_clean_enhanced_1798506505355.jpg";
-import tripleWardrobes from "../assets/images/rk_triple_wardrobes_enhanced_1798506504939.jpg";
-import buffetCounter from "../assets/enhanced/buffet_counter.jpg";
-import terraceLaundry from "../assets/images/rk_laundry_clean_enhanced_1798506505948.jpg";
-import viewGreenPark from "../assets/enhanced/view_green_park.jpg";
-import viewTngoJunction from "../assets/enhanced/view_tngo_junction.jpg";
-import propertySignboard from "../assets/enhanced/property_signboard.jpg";
-import lobbyPowerBackup from "../assets/images/rk_power_backup_enhanced_1798506505998.jpg";
+const propertyAsset = (name) => `/assets/property/${name}`;
 
 export const MEDIA = {
   heroLounge: {
-    src: muralFeature,
+    src: propertyAsset("mural-enhanced.png"),
     alt: "Restored Radha-Krishna wall mural with bamboo flute, peacocks, and lotus leaves at Radhe Krishna Co-living PG",
     label: "Signature Radha-Krishna reception mural",
     category: "Common Areas & Views",
     caption: "Hand-painted feature mural welcoming residents into the common lobby.",
   },
   roomPrivate: {
-    src: roomPrivate,
+    src: propertyAsset("room-private-enhanced.png"),
     alt: "Private AC bedroom at Radhe Krishna Co-living PG with walnut wardrobe, grey tufted headboard, window curtains, and split AC",
     label: "Private AC room",
     category: "Rooms",
     caption: "Private room with walnut wardrobe, grey tufted headboard, curtains, and inverter AC.",
   },
   roomTwin: {
-    src: roomTwin,
+    src: propertyAsset("room-twin-enhanced.png"),
     alt: "Twin-sharing room with two separate walnut single beds, grey tufted headboards, bedside cabinet, and teal patterned linens",
     label: "Twin-sharing room",
     category: "Rooms",
     caption: "Two full single beds with grey tufted headboards and a wooden bedside cabinet.",
   },
   roomTriple: {
-    src: roomTriple,
+    src: propertyAsset("room-triple.jpeg"),
     alt: "Triple-sharing AC room with double bed, single bed, grey tufted headboards, split AC, dual windows, and in-room washbasin",
     label: "Triple-sharing AC room",
     category: "Rooms",
     caption: "Spacious cross-ventilated triple room with AC, two windows, and attached washbasin.",
   },
   diningKitchen: {
-    src: diningKitchen,
+    src: propertyAsset("dining-enhanced.png"),
     alt: "In-house dining hall featuring white marble-top table, carved wooden chairs, granite floor, water dispenser, and stainless steel buffet warmers",
     label: "In-house dining hall",
     category: "Dining",
     caption: "Clean granite-floored dining hall with marble-top tables and stainless steel food warmers.",
   },
   rooftopTerrace: {
-    src: rooftopTerrace,
+    src: propertyAsset("terrace-enhanced.png"),
     alt: "Covered rooftop terrace balcony corridor with warm wooden slat ceiling, glossy light tiles, glass safety railing, water dispenser, and refrigerator",
     label: "Covered rooftop corridor",
     category: "Terrace & Laundry",
     caption: "Airy covered terrace walkway overlooking Gachibowli with shared fridge and RO water.",
   },
   studyDeskCorner: {
-    src: studyDeskCorner,
+    src: propertyAsset("room-detail.jpeg"),
     alt: "Private room corner with wall-mounted television, folding wooden study desk, blue chair, mirror, and attached ceramic washbasin",
     label: "Work desk, TV & washbasin",
     category: "Rooms",
     caption: "Wall-mounted TV, folding study desk, and dedicated in-room washbasin with mirror.",
   },
   attachedBathGeyser: {
-    src: attachedBathGeyser,
+    src: propertyAsset("bathroom.jpeg"),
     alt: "Attached western bathroom fitted with water heater geyser, grey tiled wet zone, wall mirror, washbasin, and room TV",
     label: "Attached bath with geyser",
     category: "Rooms",
     caption: "Modern tiled attached bathroom equipped with an instant water heater geyser.",
   },
   tripleWardrobes: {
-    src: tripleWardrobes,
+    src: propertyAsset("room-wardrobe.jpeg"),
     alt: "Three individual full-height dark walnut lockable wardrobes and wall-mounted TV inside a triple-sharing room",
     label: "Individual wardrobes & TV",
     category: "Rooms",
     caption: "Separate lockable full-height wooden wardrobes provided for every resident.",
   },
+  roomStorage: {
+    src: propertyAsset("room-wardrobe.jpeg"),
+    alt: "Furnished Radhe Krishna room with full-height walnut wardrobes and a wall-mounted TV",
+    label: "Room storage & TV",
+    category: "Rooms",
+    caption: "A practical furnished room view showing the full-height wardrobe wall and TV.",
+  },
   buffetCounter: {
-    src: buffetCounter,
+    src: propertyAsset("buffet-counter.jpeg"),
     alt: "Stainless steel buffet serving counter with hot food containers, dinner plates, and cold/hot RO water dispenser",
     label: "Buffet serving counter",
     category: "Dining",
     caption: "Hygienic stainless steel food warmers and drinking water dispenser beside the dining table.",
   },
   terraceLaundry: {
-    src: terraceLaundry,
+    src: propertyAsset("laundry-deck.jpeg"),
     alt: "Covered rooftop laundry deck with two top-load automatic washing machines, drying lines, and CCTV camera",
     label: "Rooftop laundry deck",
     category: "Terrace & Laundry",
     caption: "Two automatic top-load washing machines on the ventilated terrace with drying rods.",
   },
   corridorLiftSafety: {
-    src: corridorLiftSafety,
+    src: propertyAsset("corridor-enhanced.png"),
     alt: "Interior floor corridor with wooden slat ceiling, recessed LED lighting, elevator access, wall-mounted fire extinguisher, and refrigerator",
     label: "Floor corridor, lift & safety",
     category: "Common Areas & Views",
     caption: "Well-lit residential corridor with elevator entrance, fire safety extinguisher, and shared fridge.",
   },
   lobbyPowerBackup: {
-    src: lobbyPowerBackup,
+    src: propertyAsset("lobby-power-backup.jpeg"),
     alt: "Ground-floor reception lobby featuring wooden panel ceiling, recessed lights, fan, and Mahindra Powerol diesel backup generator",
     label: "Lobby & DG power backup",
     category: "Common Areas & Views",
     caption: "Ground-floor lobby with dedicated Mahindra Powerol generator for uninterrupted power backup.",
   },
   viewGreenPark: {
-    src: viewGreenPark,
+    src: propertyAsset("view-greenery.jpeg"),
     alt: "Elevated view from Radhe Krishna Co-living PG showing wide road, trees, open green ground, and Gachibowli apartments",
     label: "Green park & road view",
     category: "Common Areas & Views",
     caption: "Open greenery and wide arterial road visible from upper-floor balconies.",
   },
   viewTngoJunction: {
-    src: viewTngoJunction,
+    src: propertyAsset("view-junction.jpeg"),
     alt: "Aerial neighborhood view of TNGO's Colony junction in Gachibowli, Hyderabad with wide roads and residential buildings",
     label: "TNGO’s Colony junction view",
     category: "Common Areas & Views",
     caption: "Wide corner junction in Phase-1, TNGO’s Colony, Gachibowli with easy cab and auto access.",
   },
   propertySignboard: {
-    src: propertySignboard,
+    src: propertyAsset("signboard-street.jpeg"),
     alt: "Exterior signboard reading Radhe Krishna Stay — Luxury Rooms Daily & Monthly Available with phone numbers and Gachibowli address",
     label: "Exterior building signboard",
     category: "Common Areas & Views",
     caption: "Plot No. 14/1, beside Ratnadeep Supermarket in Phase-1, TNGO’s Colony.",
+  },
+  propertyBuilding: {
+    src: propertyAsset("building-frontage-brand-v2.png"),
+    alt: "Branded Radhe Krishna Co-living PG building facade with the official Radhe Krishna logo sign above the entrance",
+    label: "The real building frontage",
+    category: "Common Areas & Views",
+    caption: "The real facade, cleaned up and rebranded with the official Radhe Krishna sign treatment.",
+  },
+  roomDetail: {
+    src: propertyAsset("room-detail.jpeg"),
+    alt: "Radhe Krishna room detail with wall-mounted TV, study desk, washbasin, blue chair, and wooden door",
+    label: "Room work corner",
+    category: "Rooms",
+    caption: "A practical work corner with TV, study desk, mirror, and in-room washbasin.",
+  },
+  corridorWater: {
+    src: propertyAsset("ro-water-amenity-enhanced.png"),
+    alt: "Radhe Krishna floor corridor with drinking water dispenser, dark glossy floor, wooden ceiling, and room doors",
+    label: "Water station on the floor",
+    category: "Common Areas & Views",
+    caption: "Shared drinking-water access close to the rooms.",
+  },
+  acAmenity: {
+    src: propertyAsset("ac-amenity-enhanced.png"),
+    alt: "Split AC mounted above the bed in a furnished Radhe Krishna Coliving room with curtains and wardrobe",
+    label: "Split AC in every room",
+    category: "Rooms",
+    caption: "A real room view with the split AC, curtains, wardrobe, and furnished bed in context.",
+  },
+  roWaterAmenity: {
+    src: propertyAsset("ro-water-amenity-enhanced.png"),
+    alt: "RO drinking-water dispenser on a Radhe Krishna Coliving floor corridor beside room doors and glossy tile flooring",
+    label: "RO water on every floor",
+    category: "Common Areas & Views",
+    caption: "The shared RO drinking-water station positioned near the rooms.",
+  },
+  diningWide: {
+    src: propertyAsset("dining-wide.jpeg"),
+    alt: "Wide view of Radhe Krishna dining hall with marble dining tables, carved wooden chairs, and buffet counter",
+    label: "Dining hall",
+    category: "Dining",
+    caption: "The dining hall set up for everyday meals and weekend gatherings.",
+  },
+  terraceWide: {
+    src: propertyAsset("terrace-wide.jpeg"),
+    alt: "Covered rooftop terrace walkway at Radhe Krishna with glossy tile floor, wood-slat ceiling, railing, and city light",
+    label: "Covered rooftop walkway",
+    category: "Terrace & Laundry",
+    caption: "A bright covered terrace for fresh air, laundry, and open city views.",
+  },
+  signboardClose: {
+    src: propertyAsset("signboard-close.jpeg"),
+    alt: "Radhe Krishna Stay exterior signboard with peacock feather, room photos, phone numbers, and Gachibowli address",
+    label: "The house from the street",
+    category: "Common Areas & Views",
+    caption: "The Radhe Krishna Stay signboard beside Ratnadeep in TNGO’s Colony.",
   },
 };
 
@@ -156,6 +203,10 @@ export const GALLERY_PHOTOS = [
   MEDIA.viewGreenPark,
   MEDIA.viewTngoJunction,
   MEDIA.propertySignboard,
+  MEDIA.roWaterAmenity,
+  MEDIA.diningWide,
+  MEDIA.terraceWide,
+  MEDIA.signboardClose,
 ];
 
 export const PROPERTY_LOCATION = {
@@ -186,7 +237,7 @@ export const CONTACT = {
 export const ROOMS = [
   {
     slug: "private-studio",
-    name: "Private Single Room",
+    name: "Single Sharing",
     category: "Private",
     wings: ["Women", "Men"],
     monthlyRent: 16000,
@@ -220,43 +271,8 @@ export const ROOMS = [
     available: 2,
   },
   {
-    slug: "deluxe-private",
-    name: "Deluxe Single Suite",
-    category: "Private",
-    wings: ["Women", "Men"],
-    monthlyRent: 16000,
-    deposit: 16000,
-    priceNote: "Starting · Negotiable by size",
-    areaSqFt: 285,
-    occupancy: 1,
-    floor: "3rd & 5th Floor",
-    beds: "Double bed with tufted headboard",
-    bath: "Attached bath with geyser",
-    balcony: "Access to breezy covered terrace",
-    image: MEDIA.studyDeskCorner,
-    gallery: [
-      MEDIA.studyDeskCorner,
-      MEDIA.roomPrivate,
-      MEDIA.rooftopTerrace,
-      MEDIA.viewGreenPark,
-    ],
-    summary:
-      "Larger single suite for working professionals — includes AC, TV, full-height lockable wardrobe, dedicated desk nook, daily deep room cleaning, and RO water filter right on your floor.",
-    highlights: [
-      "AC & wall-mounted TV included",
-      "Daily deep room cleaning",
-      "RO water filter on every floor",
-      "Full-height lockable walnut wardrobe",
-      "Attached bath with hot-water geyser",
-      "Lift access & DG power backup",
-    ],
-    planType: "private-balcony",
-    tag: "Single · Larger suite negotiable",
-    available: 1,
-  },
-  {
     slug: "executive-twin",
-    name: "Executive Twin Sharing",
+    name: "Twin Sharing",
     category: "Twin",
     wings: ["Women", "Men"],
     monthlyRent: 11500,
@@ -290,43 +306,43 @@ export const ROOMS = [
     available: 4,
   },
   {
-    slug: "garden-twin",
-    name: "Upper-Floor Twin Suite",
-    category: "Twin",
-    wings: ["Women"],
-    monthlyRent: 11500,
-    deposit: 11500,
-    priceNote: "AC, TV & meals included",
-    areaSqFt: 290,
+    slug: "couple-double-sharing",
+    name: "Couple Double Sharing",
+    category: "Couple",
+    wings: ["Women", "Men"],
+    monthlyRent: 23000,
+    deposit: 23000,
+    priceNote: "Per room · confirm availability",
+    areaSqFt: 285,
     occupancy: 2,
-    floor: "2nd & 3rd Floor (Women’s Wing)",
-    beds: "2 single wooden beds with tufted headboards",
-    bath: "Attached bath with geyser & sink",
-    balcony: "Open views toward green park",
-    image: MEDIA.roomTwin,
+    floor: "Top-floor suite by enquiry",
+    beds: "One full-size double bed",
+    bath: "Attached western bath with geyser",
+    balcony: "Curtained daylight window",
+    image: MEDIA.roomPrivate,
     gallery: [
-      MEDIA.roomTwin,
+      MEDIA.roomPrivate,
+      MEDIA.studyDeskCorner,
       MEDIA.attachedBathGeyser,
-      MEDIA.viewGreenPark,
-      MEDIA.terraceLaundry,
+      MEDIA.rooftopTerrace,
     ],
     summary:
-      "Quiet upper-floor twin-sharing room with AC, TV, attached bath with geyser, in-room washbasin, daily deep cleaning, and proper RO water filter on the floor.",
+      "A private double-bed room for two residents, with AC, TV, wardrobe storage, attached bath, daily deep cleaning, RO water on the floor, and meals included.",
     highlights: [
-      "AC & wall-mounted TV included",
-      "Restricted women’s floor with CCTV",
+      "One full-size double bed",
+      "Split AC & wall-mounted TV",
       "Daily deep room cleaning",
       "RO water filter on every floor",
-      "Access to terrace washing machines",
+      "Attached western bath with geyser",
       "3 daily meals + morning office lunch box",
     ],
-    planType: "twin-balcony",
-    tag: "Women’s wing · Two sharing",
-    available: 2,
+    planType: "private",
+    tag: "Couple · ₹23,000 / room",
+    available: 1,
   },
   {
     slug: "comfort-triple",
-    name: "Comfort Triple Sharing",
+    name: "Triple Sharing",
     category: "Triple",
     wings: ["Men"],
     monthlyRent: 9000,
@@ -359,41 +375,6 @@ export const ROOMS = [
     tag: "Three sharing · Negotiable",
     available: 3,
   },
-  {
-    slug: "signature-suite",
-    name: "Terrace-Level Corner Suite",
-    category: "Private",
-    wings: ["Women", "Men"],
-    monthlyRent: 16000,
-    deposit: 16000,
-    priceNote: "Starting · Negotiable by size",
-    areaSqFt: 360,
-    occupancy: 1,
-    floor: "Top Terrace Floor",
-    beds: "Double bed + spacious desk corner",
-    bath: "Attached bath with geyser",
-    balcony: "Steps to covered terrace balcony",
-    image: MEDIA.roomPrivate,
-    gallery: [
-      MEDIA.roomPrivate,
-      MEDIA.rooftopTerrace,
-      MEDIA.viewTngoJunction,
-      MEDIA.heroLounge,
-    ],
-    summary:
-      "Quiet top-floor single suite opening onto our covered terrace walkway overlooking TNGO’s Colony. Includes AC, TV, work desk, daily deep cleaning, and RO water filter on the floor.",
-    highlights: [
-      "AC & TV included in suite",
-      "Direct access to covered terrace walkway",
-      "Daily deep room cleaning",
-      "RO water filter on every floor",
-      "Full DG power backup & elevator access",
-      "3 daily meals + morning office lunch box",
-    ],
-    planType: "suite",
-    tag: "Single suite · Negotiable by size",
-    available: 1,
-  },
 ];
 
 export const AMENITIES = [
@@ -412,7 +393,7 @@ export const AMENITIES = [
     description:
       "Every single, twin, and triple-sharing room comes equipped with split AC, wall-mounted TV, study desk/wardrobe, and washbasin. Our housekeeping team performs daily deep room cleaning across all floors.",
     detail: "AC in every room · TV in every room · Daily deep room cleaning",
-    image: MEDIA.studyDeskCorner,
+    image: MEDIA.acAmenity,
     wide: true,
   },
   {
@@ -421,7 +402,7 @@ export const AMENITIES = [
     description:
       "Dedicated, properly maintained RO water filters are installed on every floor for safe drinking water. A Mahindra Powerol diesel generator backs up lights, lifts, and essentials.",
     detail: "RO filter on every floor · Mahindra Powerol DG · Elevator access",
-    image: MEDIA.lobbyPowerBackup,
+    image: MEDIA.roWaterAmenity,
     wide: true,
   },
   {

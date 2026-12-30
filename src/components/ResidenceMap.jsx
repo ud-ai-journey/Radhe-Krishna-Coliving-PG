@@ -8,7 +8,7 @@ import {
   useMap,
   useMapsLibrary,
 } from "@vis.gl/react-google-maps";
-import { CONTACT, PROPERTY_LOCATION } from "../data/residence";
+import { CONTACT, MEDIA, PROPERTY_LOCATION } from "../data/residence";
 
 const MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 const ATTRIBUTION_IDS = ["gmp_mcp_codeassist_v1_aistudio"];
@@ -228,6 +228,12 @@ export function ResidenceMap({
         className="map-fallback-box"
         style={{ height: `${height}px` }}
       >
+        <img
+          className="map-fallback-image"
+          src={MEDIA.viewTngoJunction.src}
+          alt="The Gachibowli road junction near Radhe Krishna Co-living PG"
+        />
+        <div className="map-fallback-scrim" />
         <div style={{ maxWidth: "420px", textAlign: "center", display: "flex", flexDirection: "column", gap: "12px" }}>
           <strong className="sub-title">{CONTACT.brandFull}</strong>
           <p style={{ fontSize: "0.9rem", color: "var(--ink-muted)" }}>

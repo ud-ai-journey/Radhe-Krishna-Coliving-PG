@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { CONTACT, formatINR } from "../data/residence";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 
 const STORAGE_KEY = "rk_coliving_inquiries_v1";
 const WHATSAPP_NUMBER = "918121839933";
@@ -14,10 +15,17 @@ const SHARING_OPTIONS = [
   },
   {
     id: "double",
-    label: "Double Sharing",
-    short: "Double",
+    label: "Twin Sharing",
+    short: "Twin",
     rent: 11500,
-    note: "AC, TV & meals included",
+    note: "Two single beds · AC, TV & meals",
+  },
+  {
+    id: "couple",
+    label: "Couple Double Sharing",
+    short: "Couple",
+    rent: 23000,
+    note: "One double bed · confirm availability",
   },
   {
     id: "triple",
@@ -137,6 +145,7 @@ function BookingModalDialog({ seed, onClose }) {
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(null);
   const [copied, setCopied] = useState(false);
+  const [showFullForm, setShowFullForm] = useState(false);
 
   const selectedSharing =
     SHARING_OPTIONS.find((opt) => opt.id === form.sharingType) || SHARING_OPTIONS[1];
@@ -188,6 +197,19 @@ function BookingModalDialog({ seed, onClose }) {
     return Object.keys(next).length === 0;
   }
 
+  function validateQuick() {
+    const next = {};
+    if (!form.fullName.trim() || form.fullName.trim().length < 2) {
+      next.fullName = "Please enter your name.";
+    }
+    const digits = form.phone.replace(/\D/g, "");
+    if (digits.length < 10 || digits.length > 12) {
+      next.phone = "Enter a valid 10-digit mobile number.";
+    }
+    setErrors(next);
+    return Object.keys(next).length === 0;
+  }
+
   function handleSubmit(e) {
     e.preventDefault();
     if (!validate()) return;
@@ -230,6 +252,49 @@ function BookingModalDialog({ seed, onClose }) {
     setSubmitted({ refId, message, whatsappUrl, sharing: selectedSharing });
   }
 
+  function handleQuickSubmit(e) {
+    e.preventDefault();
+    if (!validateQuick()) return;
+
+    const refId = `RK-${String(Date.now()).slice(-6)}`;
+    const message = buildWhatsAppMessage({
+      refId,
+      fullName: form.fullName.trim(),
+      phone: form.phone.trim(),
+      sharing: selectedSharing,
+      stayType: "Monthly Stay",
+      checkInDate: "To confirm",
+      checkOutDate: "",
+      wing: "To confirm",
+      roomName: seed.roomName,
+      notes: "Please share current availability and visit timing.",
+    });
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
+    saveInquiryLocal({
+      id: refId,
+      createdAt: new Date().toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      }),
+      fullName: form.fullName.trim(),
+      phone: form.phone.trim(),
+      email: "WhatsApp Inquiry",
+      roomName: seed.roomName || selectedSharing.label,
+      stayType: "Monthly Stay",
+      wing: "To confirm",
+      moveInDate: "To confirm",
+      visitSlot: "WhatsApp Booking Inquiry",
+      monthlyRent: selectedSharing.rent,
+      notes: "Quick mobile enquiry",
+    });
+
+    setSubmitted({ refId, message, whatsappUrl, sharing: selectedSharing });
+  }
+
   async function handleCopy() {
     if (!submitted) return;
     try {
@@ -253,14 +318,14 @@ function BookingModalDialog({ seed, onClose }) {
         <div className="modal-header">
           <div className="modal-brand-head">
             <img
-              src="/assets/aistudio/image_d72347d6.png"
+              src="/assets/property/radhe-krishna-logo-transparent.png"
               alt="Radhe Krishna Coliving"
               className="modal-logo-img"
             />
             <div>
-              <span className="kicker">Direct WhatsApp Reservation</span>
+              <span className="kicker whatsapp-kicker"><WhatsAppIcon size={15} /> Direct owner enquiry</span>
               <h2 id="booking-modal-title" className="sub-title" style={{ marginTop: "2px" }}>
-                Reserve a bed or room
+                Find your room
               </h2>
             </div>
           </div>
@@ -298,7 +363,7 @@ function BookingModalDialog({ seed, onClose }) {
                   rel="noopener noreferrer"
                   className="btn-whatsapp"
                 >
-                  Send on WhatsApp ({CONTACT.phone})
+                  <WhatsAppIcon /> Send on WhatsApp ({CONTACT.phone})
                 </a>
                 <button type="button" className="btn-secondary" onClick={handleCopy}>
                   {copied ? "Copied message" : "Copy message"}
@@ -315,7 +380,86 @@ function BookingModalDialog({ seed, onClose }) {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+            <>
+              <form
+                onSubmit={handleQuickSubmit}
+                noValidate
+                className={`booking-quick-form${showFullForm ? " is-hidden" : ""}`}
+              >
+                <div className="booking-quick-intro">
+                  <span className="booking-quick-eyebrow">A simple first step</span>
+                  <strong>Tell us what feels right.</strong>
+                  <span>Choose a room and leave your number. We’ll reply personally on WhatsApp.</span>
+                </div>
+
+                <div className="field">
+                  <span className="booking-quick-section-label">Choose your room type</span>
+                  <div className="sharing-grid sharing-grid-quick" role="radiogroup" aria-label="Room type">
+                    {SHARING_OPTIONS.map((opt) => {
+                      const active = form.sharingType === opt.id;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          role="radio"
+                          aria-checked={active}
+                          className={`sharing-card${active ? " active" : ""}`}
+                          onClick={() => updateField("sharingType", opt.id)}
+                        >
+                          <span className="sharing-card-title">{opt.id === "couple" ? "Couple double" : `${opt.short} sharing`}</span>
+                          <span className="sharing-card-price tabular">{formatINR(opt.rent)}<span>/mo</span></span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="booking-quick-fields">
+                  <div className="field">
+                    <label htmlFor="bm-quick-name">Your name</label>
+                    <input
+                      id="bm-quick-name"
+                      type="text"
+                      placeholder="e.g. Rohan"
+                      value={form.fullName}
+                      onChange={(e) => updateField("fullName", e.target.value)}
+                      aria-invalid={Boolean(errors.fullName)}
+                    />
+                    {errors.fullName && <span className="field-error">{errors.fullName}</span>}
+                  </div>
+
+                  <div className="field">
+                    <label htmlFor="bm-quick-phone">WhatsApp number</label>
+                    <div className="booking-phone-shell">
+                      <span>+91</span>
+                      <input
+                        id="bm-quick-phone"
+                        type="tel"
+                        inputMode="tel"
+                        placeholder="10-digit mobile"
+                        value={form.phone}
+                        onChange={(e) => updateField("phone", e.target.value)}
+                        aria-invalid={Boolean(errors.phone)}
+                      />
+                    </div>
+                    {errors.phone && <span className="field-error">{errors.phone}</span>}
+                  </div>
+                </div>
+
+                <button type="submit" className="btn-whatsapp booking-quick-submit">
+                  <WhatsAppIcon /> Check availability on WhatsApp
+                </button>
+                <button type="button" className="booking-add-details" onClick={() => setShowFullForm(true)}>
+                  Add dates or preferences <span aria-hidden="true">↗</span>
+                </button>
+              </form>
+
+              <form
+                onSubmit={handleSubmit}
+                noValidate
+                className={`booking-full-form${showFullForm ? " is-visible" : ""}`}
+                style={{ display: "flex", flexDirection: "column", gap: "20px" }}
+              >
               {/* Sharing Type Selection */}
               <div className="field">
                 <span className="modal-label">Select sharing type</span>
@@ -452,10 +596,11 @@ function BookingModalDialog({ seed, onClose }) {
                   <span>Zero brokerage</span>
                 </div>
                 <button type="submit" className="btn-whatsapp">
-                  Continue to WhatsApp
+                  <WhatsAppIcon /> Continue to WhatsApp
                 </button>
               </div>
-            </form>
+              </form>
+            </>
           )}
         </div>
       </div>

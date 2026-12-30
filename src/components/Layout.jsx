@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { CONTACT, PROPERTY_LOCATION } from "../data/residence";
 import { useBooking } from "./BookingModal";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 
 const NAV_ITEMS = [
   { to: "/rooms", label: "Rooms" },
@@ -39,11 +40,10 @@ export function Header() {
           {/* Zone 1: Official brand logo & wordmark */}
           <Link to="/" className="brand-lockup" aria-label={CONTACT.brandFull}>
             <img
-              src="/assets/aistudio/image_d72347d6.png"
+              src="/assets/property/radhe-krishna-logo-transparent.png"
               alt="Radhe Krishna Coliving logo"
               className="brand-logo-img"
             />
-            <span className="brand-wordmark">{CONTACT.brandShort}</span>
           </Link>
 
           {/* Zone 2: 4 concise single-line nav links */}
@@ -100,6 +100,11 @@ export function Header() {
           <Link to="/" className="mobile-nav-link">
             Home
           </Link>
+          <div className="mobile-menu-photo-strip" aria-label="A glimpse of the house">
+            <img src="/assets/property/ac-amenity-enhanced.png" alt="Private room with split AC" />
+            <img src="/assets/property/dining-wide.jpeg" alt="Residence dining hall" />
+            <img src="/assets/property/terrace-wide.jpeg" alt="Covered rooftop terrace" />
+          </div>
           {NAV_ITEMS.map((item) => (
             <Link key={item.to} to={item.to} className="mobile-nav-link">
               {item.label}
@@ -114,7 +119,8 @@ export function Header() {
               openBooking();
             }}
           >
-            Book Room on WhatsApp
+            <WhatsAppIcon />
+            <span>Book Room on WhatsApp</span>
           </button>
           <p style={{ marginTop: "16px", fontSize: "0.875rem", color: "var(--ink-muted)" }}>
             {CONTACT.address}
@@ -127,6 +133,11 @@ export function Header() {
           </p>
         </nav>
       )}
+      <button type="button" className="mobile-book-bar" onClick={() => openBooking()}>
+        <span>Need a room?</span>
+        <strong><WhatsAppIcon size={17} /> WhatsApp us</strong>
+        <span aria-hidden="true">→</span>
+      </button>
     </>
   );
 }
@@ -139,9 +150,9 @@ export function Footer() {
           <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
             <Link to="/" className="footer-logo-link" aria-label={CONTACT.brandFull}>
               <img
-                src="/assets/aistudio/image_d72347d6.png"
+                src="/assets/property/radhe-krishna-logo-transparent.png"
                 alt="Radhe Krishna Coliving logo"
-                className="footer-logo-img"
+              className="brand-logo-img footer-logo-img"
               />
             </Link>
             <p style={{ fontSize: "0.9375rem", color: "var(--ink-muted)", maxWidth: "34ch" }}>
@@ -154,9 +165,10 @@ export function Footer() {
             <h2 className="footer-heading">Residences</h2>
             <ul className="footer-links">
               <li><Link to="/rooms">All Rooms &amp; Tariff</Link></li>
-              <li><Link to="/rooms/private-studio">Private Studio</Link></li>
-              <li><Link to="/rooms/executive-twin">Executive Twin</Link></li>
-              <li><Link to="/rooms/comfort-triple">Comfort Triple</Link></li>
+              <li><Link to="/rooms/private-studio">Single Sharing</Link></li>
+              <li><Link to="/rooms/executive-twin">Twin Sharing</Link></li>
+              <li><Link to="/rooms/couple-double-sharing">Couple Double Sharing</Link></li>
+              <li><Link to="/rooms/comfort-triple">Triple Sharing</Link></li>
             </ul>
           </div>
 

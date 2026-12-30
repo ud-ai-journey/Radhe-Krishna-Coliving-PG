@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { HOUSE_POLICIES, ROOMS, formatINR } from "../data/residence";
 import { RoomCard } from "./RoomCard";
 
-const FILTERS = ["All", "Private", "Twin", "Triple", "Women", "Men"];
+const FILTERS = ["All", "Single", "Twin", "Couple", "Triple", "Women", "Men"];
 
 export function RoomsPage() {
   const [activeFilter, setActiveFilter] = useState("All");
@@ -11,6 +11,7 @@ export function RoomsPage() {
   const visible = ROOMS.filter((r) => {
     if (activeFilter === "All") return true;
     if (activeFilter === "Women" || activeFilter === "Men") return r.wings.includes(activeFilter);
+    if (activeFilter === "Single") return r.category === "Private";
     return r.category === activeFilter;
   });
 
@@ -22,9 +23,10 @@ export function RoomsPage() {
             <span className="kicker">Rooms &amp; monthly tariff</span>
             <h1 className="display-title">Choose your space</h1>
             <p className="lead">
-              3-sharing at ₹9,000/mo (negotiable), 2-sharing at ₹11,500/mo, and single rooms from
-              ₹16,000/mo (negotiable by suite size). Every room includes AC, TV, daily deep
-              cleaning, RO water on every floor, and daily home-style meals.
+              Four ways to stay: single sharing from ₹16,000/mo, twin sharing at ₹11,500/mo,
+              couple double sharing at ₹23,000/room, and triple sharing at ₹9,000/mo (negotiable).
+              Every room includes AC, TV, daily deep cleaning, RO water on every floor, and daily
+              home-style meals.
             </p>
           </div>
         </div>

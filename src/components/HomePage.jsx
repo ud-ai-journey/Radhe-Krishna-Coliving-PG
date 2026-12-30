@@ -1,484 +1,246 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
-import {
-  AMENITIES,
-  CONTACT,
-  FAQS,
-  HOUSE_POLICIES,
-  LANDMARKS,
-  MEAL_TIMINGS,
-  MEDIA,
-  PROPERTY_LOCATION,
-  RESIDENTS,
-  ROOMS,
-  WEEKLY_MENU,
-} from "../data/residence";
+import { CONTACT, MEDIA, PROPERTY_LOCATION, ROOMS } from "../data/residence";
 import { SafeImage } from "./SafeImage";
-import { RoomCard } from "./RoomCard";
-import { ResidenceMap } from "./ResidenceMap";
-import { GallerySection } from "./GallerySection";
 import { useBooking } from "./BookingModal";
 
-const ROOM_FILTERS = ["All", "Private", "Twin", "Triple", "Women", "Men"];
-const DAYS = Object.keys(WEEKLY_MENU);
+const ROOM_OFFERS = [
+  {
+    slug: "private-studio",
+    name: "Single sharing",
+    label: "One resident",
+    price: "₹16,000",
+    rate: "per month",
+    note: "AC · TV · attached bath · work desk",
+    image: ROOMS[0].image,
+  },
+  {
+    slug: "executive-twin",
+    name: "Twin sharing",
+    label: "Two residents · two single beds",
+    price: "₹11,500",
+    rate: "per person / month",
+    note: "AC · TV · meals · no bunk beds",
+    image: ROOMS[2].image,
+  },
+  {
+    slug: "couple-double-sharing",
+    name: "Couple double sharing",
+    label: "Two residents · one double bed",
+    price: "₹23,000",
+    rate: "per room / month*",
+    note: "AC · TV · meals · availability by enquiry",
+    image: MEDIA.roomPrivate,
+  },
+  {
+    slug: "comfort-triple",
+    name: "Triple sharing",
+    label: "Three residents · full-size beds",
+    price: "₹9,000",
+    rate: "per person / month",
+    note: "AC · TV · wardrobes · negotiable tariff",
+    image: ROOMS.find((room) => room.slug === "comfort-triple").image,
+  },
+];
+
+const COMFORTS = [
+  {
+    image: MEDIA.acAmenity,
+    number: "01",
+    title: "AC, TV & a real work corner",
+    text: "Every room is furnished for a focused workday and a quiet night, with split AC, TV, wardrobe storage, and a practical desk setup.",
+  },
+  {
+    image: MEDIA.roWaterAmenity,
+    number: "02",
+    title: "RO water on every floor",
+    text: "A maintained drinking-water station stays close to the rooms, backed by DG power for the essentials that should never stop.",
+  },
+  {
+    image: MEDIA.diningKitchen,
+    number: "03",
+    title: "Meals that feel familiar",
+    text: "Andhra and North Indian meals, morning office lunch boxes, and a Sunday live dosa counter served in-house.",
+  },
+];
 
 export function HomePage() {
   const { openBooking } = useBooking();
-  const [roomFilter, setRoomFilter] = useState("All");
-  const [activeDay, setActiveDay] = useState("Mon");
-  const [selectedLandmark, setSelectedLandmark] = useState(null);
-  const [routeState, setRouteState] = useState({ loading: false, error: null, details: null, label: "" });
-
-  const filteredRooms = ROOMS.filter((room) => {
-    if (roomFilter === "All") return true;
-    if (roomFilter === "Women" || roomFilter === "Men") return room.wings.includes(roomFilter);
-    return room.category === roomFilter;
-  });
-
-  const dayMenu = WEEKLY_MENU[activeDay];
 
   return (
-    <div>
-      {/* 1. Hero Section */}
-      <section className="hero-wrap">
-        <div className="container">
-          <div className="hero-frame">
-            <div className="hero-media hero-media-mural">
-              <SafeImage
-                src={MEDIA.heroLounge.src}
-                alt={MEDIA.heroLounge.alt}
-                fallbackTitle={CONTACT.brandFull}
-                eager
-              />
+    <main className="landing-page">
+      <section className="landing-hero">
+        <div className="container landing-hero-grid">
+          <div className="landing-hero-copy">
+            <span className="eyebrow"><span className="eyebrow-dot" /> A quieter way to stay in Gachibowli</span>
+            <p className="landing-script">Stay well. Live easy.</p>
+            <h1 className="landing-hero-title">A better way to <em>stay in Hyderabad.</em></h1>
+            <p className="landing-hero-lead">
+              Thoughtful private and shared residences beside Ratnadeep — with real rooms, honest food,
+              and the everyday reliability that makes a long stay feel simple.
+            </p>
+            <div className="landing-hero-actions">
+              <button type="button" className="btn-primary" onClick={() => openBooking()}>
+                Find your room <span aria-hidden="true">↗</span>
+              </button>
+              <Link to="/gallery" className="text-link">See the real house</Link>
             </div>
-            <div className="hero-scrim" aria-hidden="true" />
-            <div className="hero-content">
-              <p className="hero-location">Plot 14/1 · Beside Ratnadeep · TNGO’s Colony, Gachibowli</p>
-              <h1 className="display-title">{CONTACT.brandFull}</h1>
-              <p className="hero-sub">
-                3-sharing at ₹9,000 (negotiable), 2-sharing at ₹11,500, and single rooms from
-                ₹16,000 (negotiable by suite size). AC &amp; TV in every room, daily deep cleaning,
-                RO water filter on every floor, and home-style Andhra &amp; North Indian meals.
-              </p>
-              <div className="hero-cta-row">
-                <button
-                  type="button"
-                  className="btn-light"
-                  onClick={() => openBooking()}
-                >
-                  Reserve a Bed
-                </button>
-                <Link to="/gallery" className="text-link-light">
-                  Tour real photos
+            <div className="landing-hero-proof">
+              <div><strong>₹9k</strong><span>from / month</span></div>
+              <div><strong>24/7</strong><span>water &amp; power backup</span></div>
+              <div><strong>0%</strong><span>brokerage</span></div>
+            </div>
+          </div>
+
+          <div className="landing-hero-visual" aria-label="Real room and dining photographs">
+            <div className="media-box landing-hero-photo">
+              <SafeImage src={MEDIA.acAmenity.src} alt={MEDIA.acAmenity.alt} fallbackTitle="Private AC room" eager />
+              <span className="landing-photo-label">Private room · AC included</span>
+            </div>
+            <div className="media-box landing-hero-inset">
+              <SafeImage src={MEDIA.propertySignboard.src} alt={MEDIA.propertySignboard.alt} fallbackTitle="Radhe Krishna frontage" />
+              <span className="landing-inset-label">Actual street frontage</span>
+            </div>
+            <div className="landing-hero-caption">
+              <span>Radhe Krishna Coliving</span>
+              <small>TNGO’s Colony · Gachibowli</small>
+            </div>
+          </div>
+        </div>
+
+        <div className="container landing-trustbar" aria-label="Residence highlights">
+          <div><strong><span>01</span> Furnished rooms</strong><small>AC · TV · attached bath</small></div>
+          <div><strong><span>02</span> Home-style meals</strong><small>Andhra · North Indian · lunch box</small></div>
+          <div><strong><span>03</span> Beside Ratnadeep</strong><small>Phase-1 · TNGO’s Colony</small></div>
+        </div>
+      </section>
+
+      <section className="landing-intro section">
+        <div className="container landing-intro-grid">
+          <span className="kicker">A calmer kind of coliving</span>
+          <div>
+            <h2 className="section-title">Everything you need. Nothing that gets in the way.</h2>
+            <p className="lead">
+              A well-kept home for working professionals and research scholars who want a reliable room,
+              a good meal, and a location that keeps the rest of Hyderabad within reach.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="rooms-section" className="landing-rooms section section-surface">
+        <div className="container">
+          <div className="landing-section-head">
+            <div>
+              <span className="kicker">Choose your way to stay</span>
+              <h2 className="section-title">Rooms with room to breathe</h2>
+            </div>
+            <Link to="/rooms" className="text-link">View all room types ↗</Link>
+          </div>
+
+          <div className="landing-room-grid">
+            {ROOM_OFFERS.map((room) => (
+              <article className="landing-room-card" key={room.slug}>
+                <Link to={`/rooms/${room.slug}`} className="media-box landing-room-photo">
+                  <SafeImage src={room.image.src} alt={room.image.alt} fallbackTitle={room.name} />
                 </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* 4-column summary strip below hero */}
-          <div className="summary-strip" aria-label="Residence overview">
-            <div className="summary-item">
-              <span className="summary-value">From ₹9,000 / mo</span>
-              <span className="summary-label">3-Share ₹9k* · 2-Share ₹11.5k · Single ₹16k*</span>
-            </div>
-            <div className="summary-item">
-              <span className="summary-value">AC &amp; TV Every Room</span>
-              <span className="summary-label">Daily deep cleaning · RO every floor</span>
-            </div>
-            <div className="summary-item">
-              <span className="summary-value">Non-Veg 4× / Week</span>
-              <span className="summary-label">Office lunch box · Sunday live dosa</span>
-            </div>
-            <div className="summary-item">
-              <span className="summary-value">81218 39933</span>
-              <span className="summary-label">Direct desk · Alt 95504 62228</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Living Spaces & Tariff */}
-      <section id="rooms-section" className="section">
-        <div className="container">
-          <div className="section-head">
-            <div className="section-head-copy">
-              <span className="kicker">Residences &amp; monthly tariff</span>
-              <h2 className="section-title">Designed for quiet rest and focused work</h2>
-              <p className="lead">
-                Every room includes solid teak furniture, an orthopedic mattress, wardrobe storage,
-                attached bath, daily cleaning, meals, and high-speed Wi-Fi.
-              </p>
-            </div>
-            <div className="filter-bar" role="group" aria-label="Filter room types">
-              {ROOM_FILTERS.map((filter) => (
-                <button
-                  key={filter}
-                  type="button"
-                  aria-pressed={roomFilter === filter}
-                  className={`filter-btn${roomFilter === filter ? " active" : ""}`}
-                  onClick={() => setRoomFilter(filter)}
-                >
-                  {filter}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="rooms-grid">
-            {filteredRooms.map((room) => (
-              <RoomCard key={room.slug} room={room} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Amenities & House Standards (Asymmetric Bento Grid) */}
-      <section id="amenities-section" className="section section-surface">
-        <div className="container">
-          <div className="section-head">
-            <div className="section-head-copy">
-              <span className="kicker">Included in your stay</span>
-              <h2 className="section-title">Everyday essentials maintained with care</h2>
-              <p className="lead">
-                Rather than flashy gimmicks, we invest in reliable fiber internet, clean sunlit
-                rooms, honest food, and responsive on-site care.
-              </p>
-            </div>
-            <Link to="/amenities" className="text-link">
-              View all amenities &amp; rules
-            </Link>
-          </div>
-
-          <div className="bento-grid">
-            {AMENITIES.map((item) => (
-              <article
-                key={item.num}
-                className={`bento-card${item.wide ? " bento-span-2" : ""}`}
-              >
-                {item.image && (
-                  <div className="media-box bento-card-photo">
-                    <SafeImage
-                      src={item.image.src}
-                      alt={item.image.alt}
-                      fallbackTitle={item.title}
-                    />
+                <div className="landing-room-body">
+                  <div className="landing-room-meta"><span>{room.label}</span></div>
+                  <h3 className="sub-title"><Link to={`/rooms/${room.slug}`}>{room.name}</Link></h3>
+                  <p>{room.note}</p>
+                  <div className="landing-room-footer">
+                    <div><strong>{room.price}</strong><span>{room.rate}</span></div>
+                    <Link to={`/rooms/${room.slug}`} className="text-link">{room.slug === "couple-double-sharing" ? "Enquire ↗" : "Inspect ↗"}</Link>
                   </div>
-                )}
-                <div className="bento-card-body">
-                  <span className="bento-num">{item.num}</span>
-                  <h3 className="sub-title">{item.title}</h3>
-                  <p style={{ fontSize: "0.9375rem", color: "var(--ink-muted)", lineHeight: 1.6 }}>
-                    {item.description}
-                  </p>
-                  <div className="bento-detail">{item.detail}</div>
                 </div>
               </article>
             ))}
           </div>
+          <p className="landing-room-note">* Couple double sharing is shown at the current two-sharing equivalent. Confirm final availability and rate when you enquire.</p>
         </div>
       </section>
 
-      {/* 4. Dining & Weekly Menu */}
-      <section id="dining-section" className="section">
+      <section id="amenities-section" className="landing-comforts section">
         <div className="container">
-          <div className="split-grid">
-            <div className="media-box split-media">
-              <SafeImage
-                src={MEDIA.diningKitchen.src}
-                alt={MEDIA.diningKitchen.alt}
-                fallbackTitle="In-house dining hall"
-              />
-            </div>
-
-            <div className="split-panel">
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                <span className="kicker">The Residence Kitchen</span>
-                <h2 className="section-title">Andhra &amp; North Indian meals, Sunday live dosa</h2>
-                <p className="lead">
-                  Fresh morning breakfasts, rotating aromatic Andhra and North Indian lunches with
-                  morning office lunch boxes, 6-day dinners with non-veg 4 times a week, and a
-                  Sunday dinner live dosa counter.
-                </p>
-              </div>
-
-              <div className="filter-bar" role="tablist" aria-label="Select day of week">
-                {DAYS.map((day) => (
-                  <button
-                    key={day}
-                    type="button"
-                    role="tab"
-                    aria-selected={activeDay === day}
-                    className={`filter-btn${activeDay === day ? " active" : ""}`}
-                    onClick={() => setActiveDay(day)}
-                  >
-                    {day}
-                  </button>
-                ))}
-              </div>
-
-              <div className="menu-table" role="tabpanel" aria-label={`${activeDay} menu`}>
-                <div className="menu-row">
-                  <span className="menu-slot">Breakfast</span>
-                  <span className="menu-desc">{dayMenu.breakfast}</span>
-                </div>
-                <div className="menu-row">
-                  <span className="menu-slot">Lunch</span>
-                  <span className="menu-desc">{dayMenu.lunch}</span>
-                </div>
-                <div className="menu-row">
-                  <span className="menu-slot">Dinner</span>
-                  <span className="menu-desc">{dayMenu.dinner}</span>
-                </div>
-              </div>
-
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "12px" }}>
-                <span style={{ fontSize: "0.8125rem", color: "var(--ink-muted)" }}>
-                  {MEAL_TIMINGS[2].label}: {MEAL_TIMINGS[2].time} · {MEAL_TIMINGS[1].time}
-                </span>
-                <Link to="/dining" className="text-link">
-                  Full weekly menu
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4b. Real Property Photo Gallery */}
-      <section id="gallery-section" className="section section-surface">
-        <div className="container">
-          <GallerySection
-            maxItems={8}
-            ctaLink={
-              <Link to="/gallery" className="text-link">
-                View all 16 real photos
-              </Link>
-            }
-          />
-        </div>
-      </section>
-
-      {/* 5. Hyderabad Location & Connectivity */}
-      <section id="location-section" className="section section-alt">
-        <div className="container">
-          <div className="section-head">
-            <div className="section-head-copy">
-              <span className="kicker">TNGO’s Colony · Gachibowli</span>
-              <h2 className="section-title">Exact location &amp; live commute routes</h2>
-              <p className="lead">
-                Located right in the Gachibowli / Gowlidoddi corridor. Select any Hyderabad hub
-                below to calculate the live driving route directly on Google Maps.
-              </p>
-            </div>
-            <Link to="/location" className="text-link">
-              Open commute guide
-            </Link>
-          </div>
-
-          <div className="split-grid">
-            <div className="map-card">
-              <ResidenceMap
-                destinationQuery={selectedLandmark?.query || ""}
-                destinationLabel={selectedLandmark?.name || ""}
-                travelMode="DRIVING"
-                height={380}
-                onRouteStatus={(status, label) =>
-                  setRouteState({ ...status, label })
-                }
-              />
-
-              {routeState.loading && (
-                <div className="route-summary-bar">
-                  <span>Calculating route to {selectedLandmark?.name}…</span>
-                </div>
-              )}
-              {routeState.error && (
-                <div className="route-summary-bar" style={{ background: "var(--danger-soft)", borderColor: "#f3c7c7", color: "var(--danger)" }}>
-                  <span>{routeState.error}</span>
-                </div>
-              )}
-              {routeState.details && !routeState.loading && (
-                <div className="route-summary-bar">
-                  <span>
-                    To <strong>{routeState.label}</strong>
-                  </span>
-                  <span className="tabular" style={{ fontWeight: 600, color: "var(--accent)" }}>
-                    {routeState.details.distanceKm} km · {routeState.details.durationText} drive
-                  </span>
-                </div>
-              )}
-
-              <div className="map-actions-row">
-                <span style={{ fontSize: "0.8125rem", color: "var(--ink-muted)" }}>
-                  Pin: {PROPERTY_LOCATION.lat}, {PROPERTY_LOCATION.lng}
-                </span>
-                <a
-                  href={PROPERTY_LOCATION.googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-link"
-                  style={{ fontSize: "0.875rem" }}
-                >
-                  Open in Google Maps
-                </a>
-              </div>
-            </div>
-
-            <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "16px" }}>
-              <table className="landmark-table">
-                <thead>
-                  <tr>
-                    <th>Destination</th>
-                    <th>Category</th>
-                    <th>Route</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {LANDMARKS.slice(0, 7).map((lm) => {
-                    const active = selectedLandmark?.name === lm.name;
-                    return (
-                      <tr key={lm.name} className={active ? "selected-row" : ""}>
-                        <td>
-                          <button
-                            type="button"
-                            className="landmark-btn"
-                            onClick={() => setSelectedLandmark(lm)}
-                          >
-                            {lm.name}
-                          </button>
-                        </td>
-                        <td style={{ color: "var(--ink-muted)", fontSize: "0.875rem" }}>
-                          {lm.category}
-                        </td>
-                        <td>
-                          <button
-                            type="button"
-                            className="text-link"
-                            style={{ fontSize: "0.8125rem" }}
-                            onClick={() => setSelectedLandmark(lm)}
-                          >
-                            {active ? "Showing" : "Check route"}
-                          </button>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-              <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                <p style={{ fontSize: "0.875rem", color: "var(--ink-muted)" }}>
-                  <strong style={{ color: "var(--ink)" }}>Area:</strong> {CONTACT.address}
-                </p>
-                <a
-                  href={PROPERTY_LOCATION.directionsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-secondary"
-                  style={{ alignSelf: "flex-start" }}
-                >
-                  Get Directions on Google Maps
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Resident Notes & Transparent Policies */}
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <div className="section-head-copy">
-              <span className="kicker">From current residents</span>
-              <h2 className="section-title">Calm mornings, reliable upkeep</h2>
-            </div>
-          </div>
-
-          <div className="proof-grid" style={{ marginBottom: "64px" }}>
-            {RESIDENTS.map((r) => (
-              <blockquote key={r.name} className="quote-card">
-                <p className="quote-text">“{r.quote}”</p>
-                <footer className="quote-meta">
-                  <span className="quote-name">{r.name}</span>
-                  <span className="quote-role">{r.role}</span>
-                  <span className="quote-role">{r.stay}</span>
-                </footer>
-              </blockquote>
-            ))}
-          </div>
-
-          <div className="section-head" style={{ marginBottom: "24px" }}>
-            <div className="section-head-copy">
-              <span className="kicker">Clear terms</span>
-              <h2 className="section-title">No hidden charges or rigid lock-ins</h2>
-            </div>
-          </div>
-
-          <div className="policy-grid">
-            {HOUSE_POLICIES.map((p) => (
-              <div key={p.item} className="policy-row">
-                <span className="policy-key">{p.item}</span>
-                <span className="policy-val">{p.value}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. FAQ Section */}
-      <section className="section section-surface">
-        <div className="container" style={{ maxWidth: "920px" }}>
-          <div className="section-head" style={{ marginBottom: "24px" }}>
-            <div className="section-head-copy">
-              <span className="kicker">Common questions</span>
-              <h2 className="section-title">Before you move in</h2>
-            </div>
-          </div>
-
-          <div className="faq-list">
-            {FAQS.map((item) => (
-              <details key={item.q} className="faq-item">
-                <summary>
-                  <span>{item.q}</span>
-                  <span aria-hidden="true" style={{ fontSize: "1.2rem", color: "var(--ink-muted)" }}>
-                    +
-                  </span>
-                </summary>
-                <p className="faq-answer">{item.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 8. Final Conversion Band */}
-      <section className="section">
-        <div className="container">
-          <div className="cta-band">
+          <div className="landing-section-head landing-section-head-wide">
             <div>
-              <h2 className="section-title" style={{ color: "#f7f7f4" }}>
-                Walk through the rooms this week
-              </h2>
-              <p>
-                Visit daily between 9:00 AM and 8:00 PM IST. Meet the resident caretaker, taste
-                lunch from the kitchen, and check exact floor availability with zero obligation.
-              </p>
+              <span className="kicker">The everyday edit</span>
+              <h2 className="section-title">The comforts you notice every day</h2>
             </div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "center" }}>
-              <button
-                type="button"
-                className="btn-light"
-                onClick={() => openBooking()}
-              >
-                Book via WhatsApp
-              </button>
-              <Link to="/visit" className="text-link-light">
-                Schedule a walkthrough
-              </Link>
+            <p className="lead">The details are practical by design: cool rooms, clean water, and food that keeps your day moving.</p>
+          </div>
+
+          <div className="landing-comfort-grid">
+            {COMFORTS.map((comfort) => (
+              <article className="landing-comfort-card" key={comfort.number}>
+                <div className={`media-box landing-comfort-photo${comfort.number === "01" ? " landing-comfort-photo-ac" : ""}`}>
+                  <SafeImage src={comfort.image.src} alt={comfort.image.alt} fallbackTitle={comfort.title} />
+                </div>
+                <div className="landing-comfort-body">
+                  <span className="landing-card-number">{comfort.number}</span>
+                  <h3 className="sub-title">{comfort.title}</h3>
+                  <p>{comfort.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="landing-inline-link"><Link to="/amenities" className="text-link">See every amenity and house rule ↗</Link></div>
+        </div>
+      </section>
+
+      <section id="dining-section" className="landing-dining section">
+        <div className="container landing-dining-grid">
+          <div className="media-box landing-dining-photo">
+            <SafeImage src={MEDIA.diningWide.src} alt={MEDIA.diningWide.alt} fallbackTitle="Dining hall" />
+          </div>
+          <div className="landing-dining-copy">
+            <span className="kicker">The Residence Kitchen</span>
+              <h2 className="section-title">A table you’ll look forward to.</h2>
+            <p className="lead">
+              Fresh breakfasts, rotating Andhra and North Indian lunches, office lunch boxes, six-day dinners,
+              and a Sunday live dosa counter.
+            </p>
+            <div className="landing-menu-list">
+              <div><span>Breakfast</span><strong>Fresh every morning</strong></div>
+              <div><span>Lunch</span><strong>Home-style rotations · office box</strong></div>
+              <div><span>Dinner</span><strong>Six days a week · live dosa Sunday</strong></div>
             </div>
+            <Link to="/dining" className="text-link">See the weekly menu ↗</Link>
           </div>
         </div>
       </section>
-    </div>
+
+      <section id="location-section" className="landing-arrival section section-surface">
+        <div className="container landing-arrival-grid">
+          <div className="landing-arrival-copy">
+            <span className="kicker">Find the house easily</span>
+            <h2 className="section-title">Beside Ratnadeep, in the part of Gachibowli that works.</h2>
+            <p className="lead">Save the pin, look for the Radhe Krishna Stay frontage, and arrive without guesswork.</p>
+            <div className="landing-address"><strong>Plot No. 14/1</strong><span>{CONTACT.address}</span></div>
+            <div className="landing-arrival-actions">
+              <a href={PROPERTY_LOCATION.directionsUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary">Get directions ↗</a>
+              <Link to="/location" className="text-link">Explore the commute guide</Link>
+            </div>
+          </div>
+          <div className="landing-arrival-photos">
+            <div className="media-box landing-arrival-main-photo"><SafeImage src={MEDIA.propertyBuilding.src} alt={MEDIA.propertyBuilding.alt} fallbackTitle="Radhe Krishna building frontage" /></div>
+            <div className="media-box landing-arrival-small-photo"><SafeImage src={MEDIA.signboardClose.src} alt={MEDIA.signboardClose.alt} fallbackTitle="Radhe Krishna Stay signboard" /></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="landing-final section">
+        <div className="container">
+          <div className="landing-final-band">
+            <div>
+              <span className="kicker">Come see it for yourself</span>
+              <h2 className="section-title">A good room is easier to choose in person.</h2>
+              <p>Visit daily between 9:00 AM and 8:00 PM IST. Check the room, meet the caretaker, and taste lunch with zero obligation.</p>
+            </div>
+            <button type="button" className="btn-light" onClick={() => openBooking()}>Book a walkthrough ↗</button>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }

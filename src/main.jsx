@@ -10,6 +10,7 @@ import {
 import { APIProvider } from "@vis.gl/react-google-maps";
 import "@fontsource-variable/syne";
 import "@fontsource-variable/dm-sans";
+import "@fontsource/allura";
 import "./styles/theme.css";
 
 import { Header, Footer } from "./components/Layout";

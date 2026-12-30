@@ -10,9 +10,19 @@ export function RoomCard({ room }) {
   const sharingType =
     room.occupancy === 1 ? "single" : room.occupancy === 2 ? "double" : "triple";
   const defaultWing =
-    room.wings.includes("Women") && !room.wings.includes("Men")
-      ? "Women’s Wing"
-      : "Men’s Wing";
+    room.category === "Couple"
+      ? "Couples / Top Floor Suite"
+      : room.wings.includes("Women") && !room.wings.includes("Men")
+        ? "Women’s Wing"
+        : "Men’s Wing";
+  const categoryLabel =
+    room.category === "Private"
+      ? "Single sharing"
+      : room.category === "Twin"
+        ? "Twin sharing"
+        : room.category === "Couple"
+          ? "Couple double sharing"
+          : "Triple sharing";
   return (
     <article className="room-card">
       <Link to={`/rooms/${room.slug}`} className="media-box room-card-media">
@@ -35,7 +45,7 @@ export function RoomCard({ room }) {
 
       <div className="room-card-body">
         <div className="meta-line">
-          <span>{room.category}</span>
+          <span>{categoryLabel}</span>
           <span className="meta-sep" aria-hidden="true">·</span>
           <span className="tabular">{room.areaSqFt} sq ft</span>
           <span className="meta-sep" aria-hidden="true">·</span>

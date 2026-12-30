@@ -4,6 +4,7 @@ import { ROOMS, formatINR } from "../data/residence";
 import { SafeImage } from "./SafeImage";
 import { RoomFloorPlan } from "./FloorPlan";
 import { useBooking } from "./BookingModal";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 
 export function RoomDetailPage() {
   const { slug } = useParams();
@@ -229,7 +230,7 @@ export function RoomDetailPage() {
                 })
               }
             >
-              Reserve on WhatsApp
+              <WhatsAppIcon /> Reserve on WhatsApp
             </button>
             <Link
               to={`/visit?room=${room.slug}`}
