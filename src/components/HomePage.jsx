@@ -72,12 +72,12 @@ export function HomePage() {
       <section className="landing-hero">
         <div className="container landing-hero-grid">
           <div className="landing-hero-copy">
-            <span className="eyebrow"><span className="eyebrow-dot" /> A quieter way to stay in Gachibowli</span>
+            <span className="eyebrow"><span className="eyebrow-dot" /> Monthly PG & co-living in Gachibowli</span>
             <p className="landing-script">Stay well. Live easy.</p>
             <h1 className="landing-hero-title">A better way to <em>stay in Hyderabad.</em></h1>
             <p className="landing-hero-lead">
-              Thoughtful private and shared residences beside Ratnadeep — with real rooms, honest food,
-              and the everyday reliability that makes a long stay feel simple.
+              A clean, food-inclusive monthly PG beside Ratnadeep — with comfortable rooms, honest food,
+              and the everyday reliability that makes long-stay living feel simple.
             </p>
             <div className="landing-hero-actions">
               <button type="button" className="btn-primary" onClick={() => openBooking()}>
@@ -87,7 +87,7 @@ export function HomePage() {
             </div>
             <div className="landing-hero-proof">
               <div><strong>₹9k</strong><span>from / month</span></div>
-              <div><strong>24/7</strong><span>water &amp; power backup</span></div>
+              <div><strong>AC</strong><span>in every room</span></div>
               <div><strong>0%</strong><span>brokerage</span></div>
             </div>
           </div>
@@ -109,9 +109,9 @@ export function HomePage() {
         </div>
 
         <div className="container landing-trustbar" aria-label="Residence highlights">
-          <div><strong><span>01</span> Furnished rooms</strong><small>AC · TV · attached bath</small></div>
+          <div><strong><span>01</span> Furnished PG rooms</strong><small>AC · TV · desk · mirror</small></div>
           <div><strong><span>02</span> Home-style meals</strong><small>Andhra · North Indian · lunch box</small></div>
-          <div><strong><span>03</span> Beside Ratnadeep</strong><small>Phase-1 · TNGO’s Colony</small></div>
+          <div><strong><span>03</span> Everyday essentials</strong><small>RO water · fridge on every floor</small></div>
         </div>
       </section>
 
@@ -121,7 +121,7 @@ export function HomePage() {
           <div>
             <h2 className="section-title">Everything you need. Nothing that gets in the way.</h2>
             <p className="lead">
-              A well-kept home for working professionals and research scholars who want a reliable room,
+              A well-kept monthly PG home for working professionals and research scholars who want a reliable room,
               a good meal, and a location that keeps the rest of Hyderabad within reach.
             </p>
           </div>
