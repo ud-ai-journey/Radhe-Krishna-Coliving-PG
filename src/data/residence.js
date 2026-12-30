@@ -121,11 +121,11 @@ export const MEDIA = {
     caption: "Plot No. 14/1, beside Ratnadeep Supermarket in Phase-1, TNGO’s Colony.",
   },
   propertyBuilding: {
-    src: propertyAsset("building-frontage-enhanced-v3.png"),
-    alt: "Refined real Radhe Krishna Stay street frontage and signboard beside Ratnadeep in Gachibowli",
-    label: "The real frontage, refined",
+    src: propertyAsset("building-frontage-updated-banner-v2.png"),
+    alt: "Real Radhe Krishna Coliving PG building frontage with the updated wine banner in Gachibowli",
+    label: "The real frontage, rebranded",
     category: "Common Areas & Views",
-    caption: "The real Radhe Krishna Stay frontage, carefully cleaned up for a clearer arrival view.",
+    caption: "The actual property frontage with the updated Radhe Krishna Coliving PG banner.",
   },
   roomDetail: {
     src: propertyAsset("room-detail.jpeg"),
