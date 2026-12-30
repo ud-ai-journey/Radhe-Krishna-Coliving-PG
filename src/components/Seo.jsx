@@ -9,7 +9,7 @@ const pageMeta = {
   "/": {
     title: "Radhe Krishna Coliving PG in Gachibowli | Rooms, Meals & Zero Brokerage",
     description:
-      "Private, twin, couple double and triple-sharing PG rooms in Gachibowli, Hyderabad with AC, TV, daily cleaning, RO water, home-style meals and zero brokerage.",
+      "Monthly PG and co-living rooms in Gachibowli, Hyderabad with AC, TV, work desks, large mirrors, daily cleaning, RO water, a shared fridge on every floor, home-style meals and zero brokerage.",
     image: "/assets/property/og-image.png?v=2",
   },
   "/rooms": {
@@ -21,7 +21,7 @@ const pageMeta = {
   "/amenities": {
     title: "PG Amenities in Gachibowli | AC, RO Water, Meals & Housekeeping",
     description:
-      "Explore AC and TV rooms, daily deep cleaning, RO water on every floor, DG backup, in-house meals, laundry, CCTV and house policies at Radhe Krishna Coliving PG.",
+      "Explore monthly PG amenities: AC, TV, work desks, large mirrors, daily deep cleaning, RO water and a shared fridge on every floor, DG backup, meals, laundry and CCTV.",
     image: MEDIA.acAmenity.src,
   },
   "/dining": {
@@ -45,7 +45,7 @@ const pageMeta = {
   "/visit": {
     title: "Schedule a PG Room Visit in Gachibowli | Radhe Krishna Coliving",
     description:
-      "Schedule a room walkthrough at Radhe Krishna Coliving PG in Gachibowli. Inspect an available room, verify the food and meet the resident caretaker before booking.",
+      "Schedule a monthly PG room walkthrough in Gachibowli. Inspect an available room, verify the food and meet the resident caretaker before booking.",
     image: MEDIA.propertyBuilding.src,
   },
 };
@@ -84,7 +84,7 @@ function businessSchema() {
     "@id": `${SITE_URL}/#business`,
     name: CONTACT.brandFull,
     alternateName: CONTACT.signboardName,
-    description: CONTACT.tagline,
+    description: "Monthly PG and co-living residence in Gachibowli with AC rooms, home-style meals, work desks, large mirrors, RO water and a shared fridge on every floor.",
     url: SITE_URL,
     telephone: CONTACT.phone.replace(/\s/g, ""),
     email: CONTACT.email,
@@ -112,8 +112,11 @@ function businessSchema() {
     amenityFeature: [
       "AC in every room",
       "Wall-mounted TV",
+      "Work desk in every room",
+      "Large mirror in every room",
       "Daily deep room cleaning",
       "RO water filter on every floor",
+      "Shared refrigerator on every floor",
       "Home-style meals",
       "Morning office lunch box",
       "DG power backup",
