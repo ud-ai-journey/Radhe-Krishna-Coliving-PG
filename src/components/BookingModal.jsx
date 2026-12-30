@@ -60,41 +60,16 @@ function saveInquiryLocal(record) {
 }
 
 function buildWhatsAppMessage({
-  refId,
   fullName,
-  phone,
   sharing,
-  stayType,
   checkInDate,
-  checkOutDate,
-  wing,
-  roomName,
-  notes,
 }) {
-  const tariffLine =
-    stayType === "Monthly Stay"
-      ? `${formatINR(sharing.rent)}/month (${sharing.note})`
-      : `Daily Stay (please share daily rate for ${sharing.label})`;
+  const moveInLine =
+    checkInDate === "To confirm"
+      ? "ఎప్పుడు నుంచి ఖాళీ ఉందో చెప్పండి"
+      : `${checkInDate} నుంచి ఖాళీ ఉందా?`;
 
-  const lines = [
-    `Hello ${CONTACT.brandFull},`,
-    `I would like to request a room booking / bed reservation.`,
-    ``,
-    `Reference: ${refId}`,
-    `Name: ${fullName}`,
-    `Mobile: ${phone}`,
-    `Sharing Type: ${sharing.label}${roomName ? ` — ${roomName}` : ""}`,
-    `Stay Type: ${stayType}`,
-    `Tariff: ${tariffLine}`,
-    `Check-in Date: ${checkInDate}`,
-    stayType === "Daily Stay" && checkOutDate ? `Check-out Date: ${checkOutDate}` : null,
-    `Wing Preference: ${wing}`,
-    notes ? `Notes: ${notes}` : null,
-    ``,
-    `Please confirm availability and visit timing. Thank you!`,
-  ].filter((line) => line !== null);
-
-  return lines.join("\n");
+  return `హాయ్, Radhe Krishna PGలో room కావాలి. నాకు ${sharing.label} రూమ్ కావాలి. నా పేరు ${fullName}. ${moveInLine} Rent ఎంత ఉంటుందో చెప్పండి.`;
 }
 
 export function BookingProvider({ children }) {
@@ -607,3 +582,4 @@ function BookingModalDialog({ seed, onClose }) {
     </div>
   );
 }
+function buildWhatsAppMessage
