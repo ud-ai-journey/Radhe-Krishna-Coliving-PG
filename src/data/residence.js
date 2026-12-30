@@ -222,7 +222,7 @@ export const CONTACT = {
   brandShort: "Radhe Krishna",
   brandFull: "Radhe Krishna Co-living PG",
   signboardName: "Radhe Krishna Stay",
-  tagline: "Thoughtful coliving & PG residences in Gachibowli, Hyderabad.",
+  tagline: "A clean, food-inclusive monthly PG and co-living home in Gachibowli, Hyderabad.",
   address:
     "Plot No. 14/1, Beside Ratnadeep, Phase-1, TNGO’s Colony, Gachibowli, Hyderabad, Telangana 500032",
   phone: "+91 81218 39933",
@@ -230,7 +230,7 @@ export const CONTACT = {
   whatsapp: "+91 81218 39933",
   email: "stays@radhekrishnacoliving.in",
   visitingHours: "Daily, 9:00 AM – 8:00 PM IST",
-  stayOptions: "Daily & monthly stays available",
+  stayOptions: "Monthly PG and long-stay co-living",
   officeNote: "Walk-in tours welcome. Pre-booked visits get priority room inspection.",
 };
 
@@ -257,12 +257,13 @@ export const ROOMS = [
       MEDIA.rooftopTerrace,
     ],
     summary:
-      "A bright single-occupancy room featuring AC, wall-mounted TV, walnut wardrobe, folding study desk, in-room washbasin, attached bath with geyser, and daily deep room cleaning.",
+      "A bright single-occupancy room featuring AC, wall-mounted TV, a practical work desk, full-length mirror, walnut wardrobe, in-room washbasin, attached bath with geyser, and daily deep room cleaning.",
     highlights: [
       "Split AC & TV in room",
       "Daily deep room cleaning",
       "RO water filter on every floor",
       "Folding wooden work desk & chair",
+      "Large mirror for getting ready",
       "Attached western bath with geyser",
       "3 daily meals + morning office lunch box",
     ],
@@ -292,10 +293,11 @@ export const ROOMS = [
       MEDIA.diningKitchen,
     ],
     summary:
-      "Two separate walnut-framed single beds with grey tufted headboards, AC, wall-mounted TV, bedside cabinet, daily deep room cleaning, and RO water filter on every floor.",
+      "Two separate walnut-framed single beds with grey tufted headboards, AC, wall-mounted TV, work desk, full-length mirror, bedside cabinet, daily deep room cleaning, and RO water filter on every floor.",
     highlights: [
       "AC & TV in every room",
       "Two full single beds (zero bunk beds)",
+      "Work desk and full-length mirror",
       "Daily deep room cleaning",
       "RO water filter on every floor",
       "Attached western bath with geyser",
@@ -327,10 +329,11 @@ export const ROOMS = [
       MEDIA.rooftopTerrace,
     ],
     summary:
-      "A private double-bed room for two residents, with AC, TV, wardrobe storage, attached bath, daily deep cleaning, RO water on the floor, and meals included.",
+      "A private double-bed room for two residents, with AC, TV, work desk, full-length mirror, wardrobe storage, attached bath, daily deep cleaning, RO water on the floor, and meals included.",
     highlights: [
       "One full-size double bed",
       "Split AC & wall-mounted TV",
+      "Work desk and full-length mirror",
       "Daily deep room cleaning",
       "RO water filter on every floor",
       "Attached western bath with geyser",
@@ -362,10 +365,11 @@ export const ROOMS = [
       MEDIA.corridorLiftSafety,
     ],
     summary:
-      "Spacious triple-sharing room with AC, TV, dual windows, three full-height lockable wooden wardrobes, in-room washbasin, daily deep room cleaning, and RO water filter on every floor.",
+      "Spacious triple-sharing room with AC, TV, work desk, full-length mirror, dual windows, three full-height lockable wooden wardrobes, in-room washbasin, daily deep room cleaning, and RO water filter on every floor.",
     highlights: [
       "AC & TV in every room",
       "Three individual lockable wardrobes",
+      "Work desk and full-length mirror",
       "Daily deep room cleaning",
       "RO water filter on every floor",
       "3 daily meals + morning office lunch box",
@@ -389,19 +393,19 @@ export const AMENITIES = [
   },
   {
     num: "02.",
-    title: "AC & TV in Every Room · Deep Cleaning",
+    title: "AC, Work Desk & Mirror in Every Room",
     description:
-      "Every single, twin, and triple-sharing room comes equipped with split AC, wall-mounted TV, study desk/wardrobe, and washbasin. Our housekeeping team performs daily deep room cleaning across all floors.",
-    detail: "AC in every room · TV in every room · Daily deep room cleaning",
+      "Every single, twin, couple double, and triple-sharing room comes equipped with split AC, wall-mounted TV, a practical work desk, wardrobe storage, a large mirror, and a washbasin. Our housekeeping team performs daily deep room cleaning across all floors.",
+    detail: "AC · TV · work desk · large mirror · daily deep room cleaning",
     image: MEDIA.acAmenity,
     wide: true,
   },
   {
     num: "03.",
-    title: "RO Water Filter on Every Floor & DG Backup",
+    title: "RO Water & a Shared Fridge on Every Floor",
     description:
-      "Dedicated, properly maintained RO water filters are installed on every floor for safe drinking water. A Mahindra Powerol diesel generator backs up lights, lifts, and essentials.",
-    detail: "RO filter on every floor · Mahindra Powerol DG · Elevator access",
+      "Each floor has a dedicated RO water filter and a shared refrigerator, so safe drinking water and a useful everyday essential are always close to your room. A Mahindra Powerol diesel generator backs up lights, lifts, and essentials.",
+    detail: "RO filter · shared fridge · every floor · DG backup",
     image: MEDIA.roWaterAmenity,
     wide: true,
   },
@@ -523,18 +527,18 @@ export const HOUSE_POLICIES = [
   { item: "Drinking Water", value: "Proper RO water filter installed on every floor" },
   { item: "Meals & Lunch Box", value: "Andhra & North Indian · Non-veg 4×/wk · Office box" },
   { item: "Sunday Dinner", value: "Live Dosa Counter (Masala, Onion, Ghee Karam, Plain)" },
-  { item: "Brokerage & Stay", value: "₹0 brokerage · Daily & monthly stays available" },
+  { item: "Brokerage & Stay", value: "₹0 brokerage · Monthly PG and long-stay co-living" },
   { item: "Landmark", value: "Beside Ratnadeep, Phase-1, TNGO’s Colony" },
 ];
 
 export const FAQS = [
   {
     q: "What are the monthly rent rates for single, two, and three sharing?",
-    a: "Three sharing starts at ₹9,000/month (negotiable), two sharing is ₹11,500/month, and single sharing starts at ₹16,000/month (negotiable based on suite size). Both daily and monthly stays are available with zero brokerage.",
+    a: "Three sharing starts at ₹9,000/month (negotiable), twin sharing is ₹11,500/month, single sharing starts at ₹16,000/month (negotiable based on suite size), and couple double sharing is ₹23,000/month per room. This is a monthly PG and long-stay co-living residence with zero brokerage.",
   },
   {
     q: "Is AC, TV, cleaning, and RO water included on every floor?",
-    a: "Yes. Every room comes with AC and a wall-mounted TV, housekeeping performs daily deep room cleaning, and a proper RO water filter is installed on every floor.",
+    a: "Yes. Every room comes with AC, a wall-mounted TV, a work desk, a large mirror and daily deep room cleaning. Each floor also has a maintained RO water filter and a shared refrigerator.",
   },
   {
     q: "What food is served and do you provide morning office lunch boxes?",
