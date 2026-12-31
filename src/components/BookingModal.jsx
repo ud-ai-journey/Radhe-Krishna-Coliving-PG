@@ -61,6 +61,7 @@ function saveInquiryLocal(record) {
 
 function buildWhatsAppMessage({
   fullName,
+  phone,
   sharing,
   checkInDate,
 }) {
@@ -69,7 +70,7 @@ function buildWhatsAppMessage({
       ? "ఎప్పుడు నుంచి ఖాళీ ఉందో చెప్పండి"
       : `${checkInDate} నుంచి ఖాళీ ఉందా?`;
 
-  return `హాయ్, Radhe Krishna PGలో room కావాలి. నాకు ${sharing.label} రూమ్ కావాలి. నా పేరు ${fullName}. ${moveInLine} Rent ఎంత ఉంటుందో చెప్పండి.`;
+  return `హాయ్, Radhe Krishna PGలో ${sharing.label} రూమ్ కావాలి. నా పేరు ${fullName}, నా నంబర్ ${phone}. ${moveInLine} Monthly rent ఎంత అవుతుంది? Availability, food మరియు room visit timing చెప్పండి.`;
 }
 
 export function BookingProvider({ children }) {
@@ -581,4 +582,3 @@ function BookingModalDialog({ seed, onClose }) {
     </div>
   );
 }
-function buildWhatsAppMessage
